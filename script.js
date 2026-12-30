@@ -3,8 +3,8 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const opening = $('#opening'), music = $('#music'), sound = $('#sound');
 
-  // ---- shehnai: starts at a new phrase, 55 seconds before the tabla comes in ----
-  const START = 28.4, follow = $('#follow');
+  // ---- music: our own tune; the dhol comes in at 51.43 seconds ----
+  const START = 0, follow = $('#follow');
   let begun = false, touring = false, base = START, stamp = 0;
   const songTime = () => base + (music.paused || !stamp ? 0 : (performance.now() - stamp) / 1000);
   const sync = () => { const t = music.currentTime; if (!stamp || music.paused || Math.abs(t - songTime()) > .12) base = t; else base = songTime(); stamp = performance.now(); };
@@ -26,9 +26,9 @@
   let resume = false;
   document.addEventListener('visibilitychange', () => { if (document.hidden) { resume = !music.paused; music.pause(); } else if (resume) playSong(); });
 
-  // ---- the page moves with the music: [scene, arrives, leaves] in seconds of the recording; the doors open as the tabla comes in at 83.51 ----
-  const DOORS = 83.51;
-  const SCENES = [['#home', 28.4, 34.6], ['#invitation', 37.8, 55.4], ['#garden', 59, 64], ['#elders', 67, 72], ['#countdown', 74.6, 80.4], ['#doors', 82.7, DOORS, 0, 0], ['#doors', 85.55, 86.2, .6, .66], ['#doors', 88.7, 96.8, .95, .95], ['#events .head', 99.25, 101.2], ['#event-1', 103.93, 118.4], ['#event-2', 121, 138.6], ['#event-3', 141.5, 150.9], ['#event-4', 153.47, 168.6], ['#thanks>.reveal', 171.57, 179], ['.ele', 181.6, 182.5]];
+  // ---- the page moves with the music: [scene, arrives, leaves] in seconds; every arrival is on a bar line, the doors open as the dhol comes in ----
+  const DOORS = 51.43;
+  const SCENES = [['#home', 0, 8.4], ['#invitation', 11.43, 25.7], ['#garden', 28.57, 32], ['#elders', 34.29, 39.6], ['#countdown', 42.86, 48.4], ['#doors', 50.6, DOORS, 0, 0], ['#doors', 53.57, 54.3, .6, .66], ['#doors', 57.14, 68.6, .95, .95], ['#events .head', 71.43, 72.3], ['#event-1', 74.29, 88.6], ['#event-2', 91.43, 105.7], ['#event-3', 108.57, 117.2], ['#event-4', 120, 139.8], ['#thanks>.reveal', 142.86, 148.6], ['.ele', 151.43, 152.5]];
   const place = (s, q) => {                                   // q 0 = start of the scene, 1 = end of the scene
     const r = $(s[0]).getBoundingClientRect(), top = r.top + scrollY, more = r.height - innerHeight;
     if (s.length > 3) return top + more * (s[3] + (s[4] - s[3]) * q) / 1.08;
