@@ -3,11 +3,13 @@
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const opening = $('#opening'), music = $('#music'), sound = $('#sound');
 
-  // ---- music: our own tune; the dhol comes in at 51.43 seconds ----
+  // ---- music ----
   const START = 0;
   let begun = false, touring = false, base = START, stamp = 0;
+  let laps = 0, last = 0;                                    // time keeps counting when the music repeats, so the page never jumps back
+  const heard = () => { const c = music.currentTime; if (c < last - 1) laps += music.duration || 0; last = c; return laps + c; };
   const songTime = () => base + (music.paused || !stamp ? 0 : (performance.now() - stamp) / 1000);
-  const sync = () => { const t = music.currentTime; if (!stamp || music.paused || Math.abs(t - songTime()) > .12) base = t; else base = songTime(); stamp = performance.now(); };
+  const sync = () => { const t = heard(); if (!stamp || music.paused || Math.abs(t - songTime()) > .12) base = t; else base = songTime(); stamp = performance.now(); };
   const showSound = () => { const on = !music.paused; sound.classList.toggle('on', on); sound.setAttribute('aria-pressed', on); sound.setAttribute('aria-label', on ? 'Pause music' : 'Play music'); };
   const toStart = () => { if (music.currentTime < START - 1) music.currentTime = START; };
   const playSong = () => {
@@ -18,8 +20,8 @@
     music.play().catch(() => {});
   };
   music.addEventListener('playing', () => { stamp = 0; sync(); showSound(); requestAnimationFrame(tour); });
-  music.addEventListener('play', showSound); music.addEventListener('pause', () => { base = music.currentTime; stamp = 0; showSound(); });
-  music.addEventListener('waiting', () => { base = music.currentTime; stamp = 0; });
+  music.addEventListener('play', showSound); music.addEventListener('pause', () => { base = heard(); stamp = 0; showSound(); });
+  music.addEventListener('waiting', () => { base = heard(); stamp = 0; });
   music.addEventListener('seeked', () => { stamp = 0; if (!music.paused) sync(); });
   setInterval(() => { if (!music.paused && stamp) sync(); }, 500);
   sound.addEventListener('click', () => music.paused ? playSong() : music.pause());
