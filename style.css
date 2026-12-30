@@ -255,7 +255,5 @@ h1{font-size:min(18.4vw,9.4svh)}#petals b{width:25px;height:20px;opacity:.9}
 @media(max-width:899px){.big3 span{display:block}}@media(min-aspect-ratio:1/1){h1{font-size:clamp(48px,10.4svh,108px)}}
 .board .date{font-size:clamp(15.5px,4.55vw,19px)}
 
-/* song */
-#song{padding:44px 18px 30px;text-align:center}.vid{max-width:620px;margin:auto;border:18px solid;border-image:url(images/gframe.webp) 48 round;background:#2a0e08;min-height:236px;display:grid}.vid iframe,#yt{display:block;width:100%;height:auto;aspect-ratio:16/9;min-height:200px;border:0}.lab2{font:500 12.5px/1.6 var(--ou);letter-spacing:.1em;color:#8a4a22;margin:14px 0 0}
+/* continue button */
 #follow{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));min-height:44px;padding:0 20px;border-radius:22px;border:1px solid var(--gold);background:#fff6ee;color:var(--maroon);font:500 14px var(--ou);box-shadow:0 5px 16px #0004;cursor:pointer}#follow[hidden]{display:none}
-.vid{grid-template-columns:minmax(0,1fr);min-height:0}.vid iframe,#yt{aspect-ratio:auto;min-height:0;height:clamp(200px,49vw,329px)}
