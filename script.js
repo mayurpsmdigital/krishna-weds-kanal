@@ -4,7 +4,7 @@
   const opening = $('#opening'), music = $('#music'), sound = $('#sound');
 
   // ---- music: our own tune; the dhol comes in at 51.43 seconds ----
-  const START = 0, follow = $('#follow');
+  const START = 0;
   let begun = false, touring = false, base = START, stamp = 0;
   const songTime = () => base + (music.paused || !stamp ? 0 : (performance.now() - stamp) / 1000);
   const sync = () => { const t = music.currentTime; if (!stamp || music.paused || Math.abs(t - songTime()) > .12) base = t; else base = songTime(); stamp = performance.now(); };
@@ -51,10 +51,9 @@
     scrollTo({ top: k < 1 ? from + (y - from) * ease(k) : y, behavior: 'instant' });
     requestAnimationFrame(tour);
   }
-  const startTour = () => { if (calm) return; touring = true; follow.hidden = true; from = scrollY; since = performance.now(); requestAnimationFrame(tour); };
-  const stopTour = e => { if (!touring || !opened || (e.target.closest && e.target.closest('#sound,#follow,#opening'))) return; touring = false; follow.hidden = songTime() > END; };
+  const startTour = () => { if (calm) return; touring = true; from = scrollY; since = performance.now(); requestAnimationFrame(tour); };
+  const stopTour = e => { if (!touring || !opened || (e.target.closest && e.target.closest('#sound,#opening'))) return; touring = false; };
   ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(n => addEventListener(n, stopTour, { passive: true }));
-  follow.addEventListener('click', () => { if (songTime() > END) follow.hidden = true; else { startTour(); if (music.paused) playSong(); } });
 
   // opening scroll
   let opened = false;
